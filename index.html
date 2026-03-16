@@ -26,7 +26,6 @@
     nav a:hover { color: #1a73e8; }
     nav a.active { color: #1a73e8; }
 
-    /* HERO WITH PARTICLES */
     .hero {
       position: relative;
       background: linear-gradient(135deg, #1a73e8, #0d47a1);
@@ -45,7 +44,7 @@
     .hero h1 { font-size: 52px; font-weight: 800; margin-bottom: 20px; }
     .hero h1 span { color: #ffd700; }
     .hero p { font-size: 20px; opacity: 0.9; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
-    
+
     .btn {
       background: #ffd700;
       color: #333;
@@ -76,7 +75,6 @@
     }
     .btn-outline:hover { background: white; color: #1a73e8; }
 
-    /* SERVICES */
     .services-preview {
       padding: 80px 40px;
       text-align: center;
@@ -98,7 +96,6 @@
     .card h3 { color: #1a73e8; margin-bottom: 10px; font-size: 20px; }
     .card p { color: #666; line-height: 1.6; }
 
-    /* STATS */
     .stats {
       background: #1a73e8;
       color: white;
@@ -129,64 +126,120 @@
       z-index: 1000;
       justify-content: center;
       align-items: center;
-      animation: fadeIn 0.3s ease;
     }
     .popup-overlay.show { display: flex; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .popup-box {
       background: white;
       border-radius: 20px;
       padding: 40px;
-      width: 480px;
+      width: 580px;
       max-width: 90%;
       position: relative;
       animation: slideUp 0.4s ease;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+      border-top: 5px solid #1a73e8;
     }
-    @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
 
     .popup-close {
       position: absolute;
       top: 15px; right: 20px;
-      font-size: 24px;
+      font-size: 20px;
       cursor: pointer;
       color: #999;
-      background: none;
+      background: #f0f0f0;
       border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .popup-close:hover { color: #333; }
-    .popup-box h2 { color: #1a73e8; font-size: 26px; margin-bottom: 8px; }
-    .popup-box p { color: #666; margin-bottom: 25px; }
+    .popup-close:hover { background: #e0e0e0; color: #333; }
 
-    .form-group { margin-bottom: 15px; }
-    .form-group input,
-    .form-group select {
+    .popup-box h2 { color: #1a73e8; font-size: 26px; margin-bottom: 5px; font-weight: 800; }
+    .popup-box .subtitle { color: #666; margin-bottom: 20px; font-size: 15px; }
+
+    .service-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+    .service-tag {
+      background: #f0f5ff;
+      color: #1a73e8;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 2px solid #d0e4ff;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .service-tag:hover { background: #1a73e8; color: white; border-color: #1a73e8; }
+    .service-tag.selected { background: #1a73e8; color: white; border-color: #1a73e8; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+    .form-field label { display: block; color: #555; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .form-field input,
+    .form-field select {
       width: 100%;
-      padding: 12px 15px;
-      border: 2px solid #e0e0e0;
+      padding: 11px 15px;
+      border: 2px solid #e8e8e8;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
       transition: border 0.3s;
+      color: #333;
     }
-    .form-group input:focus,
-    .form-group select:focus { border-color: #1a73e8; }
+    .form-field input:focus,
+    .form-field select:focus { border-color: #1a73e8; }
 
-    .btn-submit {
+    .form-field textarea {
       width: 100%;
-      padding: 14px;
+      padding: 11px 15px;
+      border: 2px solid #e8e8e8;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.3s;
+      resize: none;
+      color: #333;
+    }
+    .form-field textarea:focus { border-color: #1a73e8; }
+
+    .popup-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .popup-footer p { color: #999; font-size: 12px; }
+    .popup-buttons { display: flex; gap: 10px; }
+    .btn-cancel {
+      background: #f0f0f0;
+      color: #666;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-cancel:hover { background: #e0e0e0; }
+    .btn-submit-popup {
       background: linear-gradient(135deg, #1a73e8, #0d47a1);
       color: white;
       border: none;
+      padding: 12px 25px;
       border-radius: 10px;
-      font-size: 16px;
-      font-weight: 700;
       cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
       transition: transform 0.3s;
-      margin-top: 5px;
     }
-    .btn-submit:hover { transform: translateY(-2px); }
+    .btn-submit-popup:hover { transform: translateY(-2px); }
 
     .success-msg {
       display: none;
@@ -198,6 +251,57 @@
       margin-top: 15px;
       font-weight: 600;
     }
+    /* MOBILE FRIENDLY */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #333;
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 15px 20px; }
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        gap: 15px;
+        z-index: 99;
+      }
+      .nav-links.open { display: flex; }
+      .hero { padding: 60px 20px; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 16px; }
+      .btn, .btn-outline { padding: 12px 25px; font-size: 14px; }
+      .services-preview { padding: 50px 20px; }
+      .cards { flex-direction: column; align-items: center; }
+      .stats { gap: 40px; padding: 40px 20px; }
+      .cta { padding: 50px 20px; }
+      .popup-box { padding: 25px 20px; width: 95%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .popup-footer { flex-direction: column; gap: 15px; text-align: center; }
+      .popup-buttons { width: 100%; justify-content: center; }
+      .btn-cancel, .btn-submit-popup { flex: 1; }
+    }
   </style>
 </head>
 <body>
@@ -208,8 +312,12 @@
       <span class="logo-text-blue">Accelera</span>
       <span class="logo-text-dark">Tech</span>
     </div>
-    <div style="display:flex; gap:30px; align-items:center;">
-      <a href="index.html" class="active">Home</a>
+<div class="hamburger" onclick="toggleMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+<div class="nav-links" id="navLinks">      <a href="index.html" class="active">Home</a>
       <a href="services.html">Services</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
@@ -267,113 +375,56 @@
 
   <!-- POPUP -->
   <div class="popup-overlay" id="popupOverlay">
-    <div class="popup-box" style="width:600px; background:#1a1a2e; border-radius:20px; padding:35px; border:1px solid rgba(255,255,255,0.1);">
-      <button class="popup-close" onclick="closePopup()" style="background:#333; color:white; border-radius:50%; width:35px; height:35px; display:flex; align-items:center; justify-content:center; font-size:16px;">✕</button>
-      
-      <h2 style="color:white; font-size:28px; font-weight:800; margin-bottom:8px;">Get a Free Quote</h2>
-      <p style="color:#aaa; margin-bottom:20px;">Web Development, SEO, and Digital Marketing — one team for everything.</p>
+    <div class="popup-box">
+      <button class="popup-close" onclick="closePopup()">✕</button>
+      <h2>Get a Free Quote 🚀</h2>
+      <p class="subtitle">Web Development, SEO & Digital Marketing — one team for everything.</p>
 
-      <!-- SERVICE TAGS -->
-      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:25px;">
-        <span onclick="selectService(this)" style="background:#2a2a3e; color:#ccc; padding:8px 16px; border-radius:20px; cursor:pointer; border:1px solid #444; font-size:13px; transition:all 0.3s;">💻 Web Development</span>
-        <span onclick="selectService(this)" style="background:#2a2a3e; color:#ccc; padding:8px 16px; border-radius:20px; cursor:pointer; border:1px solid #444; font-size:13px; transition:all 0.3s;">🔍 SEO Optimization</span>
-        <span onclick="selectService(this)" style="background:#2a2a3e; color:#ccc; padding:8px 16px; border-radius:20px; cursor:pointer; border:1px solid #444; font-size:13px; transition:all 0.3s;">📢 Digital Marketing</span>
-        <span onclick="selectService(this)" style="background:#2a2a3e; color:#ccc; padding:8px 16px; border-radius:20px; cursor:pointer; border:1px solid #444; font-size:13px; transition:all 0.3s;">⭐ All Services</span>
+      <div class="service-tags">
+        <span class="service-tag" onclick="selectService(this)">💻 Web Development</span>
+        <span class="service-tag" onclick="selectService(this)">🔍 SEO Optimization</span>
+        <span class="service-tag" onclick="selectService(this)">📢 Digital Marketing</span>
+        <span class="service-tag" onclick="selectService(this)">⭐ All Services</span>
       </div>
 
-      <!-- FORM GRID -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
-        <div>
-          <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Name *</label>
-          <div style="display:flex; align-items:center; background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
-            <span style="margin-right:8px; color:#666;">👤</span>
-            <input type="text" id="popName" placeholder="Your name" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px;" />
-          </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Name *</label>
+          <input type="text" id="popName" placeholder="Your name" />
         </div>
-        <div>
-          <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Email *</label>
-          <div style="display:flex; align-items:center; background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
-            <span style="margin-right:8px; color:#666;">✉️</span>
-            <input type="email" id="popEmail" placeholder="you@company.com" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px;" />
-          </div>
+        <div class="form-field">
+          <label>Email *</label>
+          <input type="email" id="popEmail" placeholder="you@company.com" />
         </div>
-        <div>
-          <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Phone</label>
-          <div style="display:flex; align-items:center; background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
-            <span style="margin-right:8px; color:#666;">📱</span>
-            <input type="tel" id="popPhone" placeholder="+91 00000 00000" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px;" />
-          </div>
+        <div class="form-field">
+          <label>Phone</label>
+          <input type="tel" id="popPhone" placeholder="+91 00000 00000" />
         </div>
-        <div>
-          <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Budget</label>
-          <div style="display:flex; align-items:center; background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
-            <select id="popBudget" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px;">
-              <option value="" style="background:#2a2a3e;">Select budget</option>
-              <option style="background:#2a2a3e;">Under ₹15,000</option>
-              <option style="background:#2a2a3e;">₹15,000 - ₹35,000</option>
-              <option style="background:#2a2a3e;">₹35,000 - ₹75,000</option>
-              <option style="background:#2a2a3e;">₹75,000+</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- MESSAGE -->
-      <div style="margin-bottom:20px;">
-        <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Project Details</label>
-        <div style="background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
-          <textarea id="popMessage" placeholder="Tell us about your business goals..." rows="3" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px; resize:none;"></textarea>
-        </div>
-      </div>
-
-      <!-- BOTTOM -->
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <p style="color:#666; font-size:12px;">We never share your info. Reply within 24 hrs.</p>
-        <div style="display:flex; gap:10px;">
-          <button onclick="closePopup()" style="background:#2a2a3e; color:#ccc; border:1px solid #444; padding:12px 25px; border-radius:10px; cursor:pointer; font-size:14px;">Cancel</button>
-          <button onclick="submitPopup()" style="background:linear-gradient(135deg,#667eea,#f953c6); color:white; border:none; padding:12px 25px; border-radius:10px; cursor:pointer; font-size:14px; font-weight:700;">🚀 Submit</button>
-        </div>
-      </div>
-
-      <div class="success-msg" id="popSuccess" style="margin-top:15px;">
-        ✅ Thank you! We will contact you within 24 hours!
-      </div>
-    </div>
-  </div>
-
-      <!-- RIGHT SIDE -->
-      <div style="padding:40px 30px; width:55%; position:relative;">
-        <button class="popup-close" onclick="closePopup()">✕</button>
-        <h3 style="color:#333; font-size:22px; margin-bottom:5px;">Contact Us Today</h3>
-        <p style="color:#666; font-size:14px; margin-bottom:20px;">Fill in your details and we'll be in touch!</p>
-        
-        <div class="form-group">
-          <input type="text" id="popName" placeholder="👤 Your Name" />
-        </div>
-        <div class="form-group">
-          <input type="email" id="popEmail" placeholder="📧 Your Email" />
-        </div>
-        <div class="form-group">
-          <input type="tel" id="popPhone" placeholder="📱 Your Phone / WhatsApp" />
-        </div>
-        <div class="form-group">
-          <select id="popService">
-            <option value="">🛠️ Select a service...</option>
-            <option>💻 Web Development</option>
-            <option>🔍 SEO Optimization</option>
-            <option>📢 Digital Marketing</option>
-            <option>⭐ All Services</option>
+        <div class="form-field">
+          <label>Budget</label>
+          <select id="popBudget">
+            <option value="">Select budget...</option>
+            <option>Under ₹15,000</option>
+            <option>₹15,000 - ₹35,000</option>
+            <option>₹35,000 - ₹75,000</option>
+            <option>₹75,000+</option>
           </select>
         </div>
-        <button class="btn-submit" onclick="submitPopup()">Send Message 🚀</button>
-        <div class="success-msg" id="popSuccess">
-          ✅ Thank you! We will contact you within few hours!
+      </div>
+
+      <div class="form-field">
+        <label>Project Details</label>
+        <textarea id="popMessage" rows="3" placeholder="Tell us about your business goals..."></textarea>
+      </div>
+
+      <div class="popup-footer">
+        <p>🔒 We never share your info. Reply within 24 hrs.</p>
+        <div class="popup-buttons">
+          <button class="btn-cancel" onclick="closePopup()">Cancel</button>
+          <button class="btn-submit-popup" onclick="submitPopup()">🚀 Submit</button>
         </div>
       </div>
 
-    </div>
-  </div>
-      <button class="btn-submit" onclick="submitPopup()">Send Message 🚀</button>
       <div class="success-msg" id="popSuccess">
         ✅ Thank you! We will contact you within 24 hours!
       </div>
@@ -381,10 +432,7 @@
   </div>
 
   <script>
-    // Auto popup after 5 seconds
-    setTimeout(function() {
-      openPopup()
-    }, 5000)
+    setTimeout(function() { openPopup() }, 5000)
 
     function openPopup() {
       document.getElementById('popupOverlay').classList.add('show')
@@ -394,24 +442,26 @@
       document.getElementById('popupOverlay').classList.remove('show')
     }
 
-    // Close popup when clicking outside
     document.getElementById('popupOverlay').addEventListener('click', function(e) {
       if (e.target === this) closePopup()
     })
 
+    function selectService(el) {
+      document.querySelectorAll('.service-tag').forEach(t => t.classList.remove('selected'))
+      el.classList.add('selected')
+    }
+
     function submitPopup() {
       let name = document.getElementById('popName').value
-      let phone = document.getElementById('popPhone').value
-      let service = document.getElementById('popService').value
-      if (!name || !phone || !service) {
-        alert('Please fill in all fields!')
+      let email = document.getElementById('popEmail').value
+      if (!name || !email) {
+        alert('Please enter your name and email!')
         return
       }
       document.getElementById('popSuccess').style.display = 'block'
-      setTimeout(function() { closePopup() }, 2000)
+      setTimeout(function() { closePopup() }, 2500)
     }
 
-    // Particles
     particlesJS('particles-js', {
       particles: {
         number: { value: 80 },
@@ -422,17 +472,13 @@
         move: { enable: true, speed: 2 }
       },
       interactivity: {
-        events: {
-          onhover: { enable: true, mode: 'repulse' }
-        }
+        events: { onhover: { enable: true, mode: 'repulse' } }
       }
     })
-    function selectService(el) {
-      el.style.background = 'linear-gradient(135deg,#667eea,#f953c6)'
-      el.style.color = 'white'
-      el.style.border = '1px solid transparent'
-    }
-  </script> 
+    function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open')
+}
+  </script>
 
 </body>
 </html>
