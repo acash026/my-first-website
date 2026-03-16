@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>My Website</title>
+  </head>
+
+  <body>
+
+    <h1>My JavaScript Practice 🚀</h1>
+
+    <p>What is your name?</p>
+    <input id="nameBox" type="text" placeholder="Type your nick name  here..." />
+    <button onclick="greetMe()"> Done !</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+      function greetMe() {
+        let name = document.getElementById("nameBox").value
+        document.getElementById("result").innerText = "master " + name + "! Welcome  you are going to achive great things ! "
+      }
+    </script>
+
+  </body>
+
+</html>
