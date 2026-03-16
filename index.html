@@ -1,179 +1,438 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <title>Countdown Timer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accelera Tech Solutions</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', sans-serif;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
 
-    body {
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      min-height: 100vh;
+    nav {
+      background: white;
+      padding: 15px 40px;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
+    .logo { display:flex; align-items:center; gap:8px; }
+    .logo-text-blue { color:#1a73e8; font-size:22px; font-weight:800; }
+    .logo-text-dark { color:#333; font-size:22px; font-weight:800; }
+    nav a { text-decoration: none; color: #333; margin-left: 30px; font-weight: 500; transition: color 0.3s; }
+    nav a:hover { color: #1a73e8; }
+    nav a.active { color: #1a73e8; }
 
+    /* HERO WITH PARTICLES */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #1a73e8, #0d47a1);
+      color: white;
+      padding: 100px 40px;
+      text-align: center;
+      overflow: hidden;
+    }
+    #particles-js {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { font-size: 52px; font-weight: 800; margin-bottom: 20px; }
+    .hero h1 span { color: #ffd700; }
+    .hero p { font-size: 20px; opacity: 0.9; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    
+    .btn {
+      background: #ffd700;
+      color: #333;
+      padding: 15px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      margin: 10px;
+      display: inline-block;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,215,0,0.4); }
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 15px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      margin: 10px;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { background: white; color: #1a73e8; }
+
+    /* SERVICES */
+    .services-preview {
+      padding: 80px 40px;
+      text-align: center;
+      background: #f8f9fa;
+    }
+    .services-preview h2 { font-size: 36px; color: #333; margin-bottom: 10px; }
+    .services-preview p { color: #666; margin-bottom: 50px; font-size: 18px; }
+    .cards { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
     .card {
       background: white;
-      padding: 40px;
+      padding: 35px 25px;
+      border-radius: 15px;
+      width: 280px;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(26,115,232,0.15); }
+    .card .icon { font-size: 48px; margin-bottom: 15px; }
+    .card h3 { color: #1a73e8; margin-bottom: 10px; font-size: 20px; }
+    .card p { color: #666; line-height: 1.6; }
+
+    /* STATS */
+    .stats {
+      background: #1a73e8;
+      color: white;
+      padding: 60px 40px;
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .stat h2 { font-size: 48px; font-weight: 800; color: #ffd700; }
+    .stat p { font-size: 16px; opacity: 0.9; }
+
+    .cta { padding: 80px 40px; text-align: center; background: white; }
+    .cta h2 { font-size: 36px; color: #333; margin-bottom: 15px; }
+    .cta p { color: #666; font-size: 18px; margin-bottom: 30px; }
+
+    footer { background: #1a1a2e; color: white; text-align: center; padding: 30px; }
+    footer a { color: #1a73e8; text-decoration: none; }
+
+    /* POPUP */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .popup-overlay.show { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .popup-box {
+      background: white;
       border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      text-align: center;
-      width: 380px;
+      padding: 40px;
+      width: 480px;
+      max-width: 90%;
+      position: relative;
+      animation: slideUp 0.4s ease;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.3);
     }
+    @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-    h1 {
-      color: #667eea;
-      margin-bottom: 30px;
-      font-size: 28px;
+    .popup-close {
+      position: absolute;
+      top: 15px; right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+      background: none;
+      border: none;
     }
+    .popup-close:hover { color: #333; }
+    .popup-box h2 { color: #1a73e8; font-size: 26px; margin-bottom: 8px; }
+    .popup-box p { color: #666; margin-bottom: 25px; }
 
-    .time-display {
-      font-size: 72px;
-      font-weight: bold;
-      color: #764ba2;
-      margin-bottom: 30px;
-      letter-spacing: 4px;
-    }
-
-    .time-display.danger {
-      color: #ff6b6b;
-    }
-
-    input {
+    .form-group { margin-bottom: 15px; }
+    .form-group input,
+    .form-group select {
       width: 100%;
-      padding: 12px;
-      border: 2px solid #667eea;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
       border-radius: 10px;
-      font-size: 18px;
-      text-align: center;
-      margin-bottom: 15px;
+      font-size: 15px;
       outline: none;
+      transition: border 0.3s;
     }
+    .form-group input:focus,
+    .form-group select:focus { border-color: #1a73e8; }
 
-    .buttons {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    button {
+    .btn-submit {
+      width: 100%;
       padding: 14px;
-      font-size: 16px;
+      background: linear-gradient(135deg, #1a73e8, #0d47a1);
+      color: white;
       border: none;
       border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: bold;
+      transition: transform 0.3s;
+      margin-top: 5px;
     }
+    .btn-submit:hover { transform: translateY(-2px); }
 
-    .btn-start {
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-    }
-
-    .btn-pause {
-      background: #ffa500;
-      color: white;
-    }
-
-    .btn-reset {
-      background: #ff6b6b;
-      color: white;
-    }
-
-    .message {
-      margin-top: 20px;
-      font-size: 20px;
-      font-weight: bold;
-      color: #667eea;
-      min-height: 30px;
+    .success-msg {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: 600;
     }
   </style>
 </head>
-
 <body>
-  <div class="card">
-    <h1>⏱️ Countdown Timer</h1>
-    <div class="time-display" id="display">00:00</div>
-    <input type="number" id="minutesInput" placeholder="Enter minutes..." min="1" max="99" />
-    <div class="buttons">
-      <button class="btn-start" onclick="startTimer()">▶ Start</button>
-      <button class="btn-pause" onclick="pauseTimer()">⏸ Pause</button>
-      <button class="btn-reset" onclick="resetTimer()">↺ Reset</button>
+
+  <nav>
+    <div class="logo">
+      <img src="logo.png" style="height:40px;" />
+      <span class="logo-text-blue">Accelera</span>
+      <span class="logo-text-dark">Tech</span>
     </div>
-    <div class="message" id="message"></div>
+    <div style="display:flex; gap:30px; align-items:center;">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div id="particles-js"></div>
+    <div class="hero-content">
+      <h1>Grow Your Business <span>Digitally</span></h1>
+      <p>We help businesses grow with JavaScript Web Development, SEO, and Paid Digital Marketing.</p>
+      <button class="btn" onclick="openPopup()">Get Free Quote 🚀</button>
+      <a href="services.html" class="btn-outline">Our Services</a>
+    </div>
+  </section>
+
+  <section class="services-preview">
+    <h2>What We Do</h2>
+    <p>End-to-end digital solutions for your business</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Modern, fast websites built with JavaScript that convert visitors into customers.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h3>SEO Optimization</h3>
+        <p>Rank higher on Google and get more organic traffic to your website.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📢</div>
+        <h3>Digital Marketing</h3>
+        <p>Paid ads on Google & Meta that bring real leads and real results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><h2>50+</h2><p>Happy Clients</p></div>
+    <div class="stat"><h2>100+</h2><p>Projects Done</p></div>
+    <div class="stat"><h2>3x</h2><p>Average ROI</p></div>
+    <div class="stat"><h2>24/7</h2><p>Support</p></div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to Grow Your Business?</h2>
+    <p>Let's talk about how we can help you reach more customers online.</p>
+    <button class="btn" style="background:#1a73e8;color:white;" onclick="openPopup()">Contact Us Today 📞</button>
+  </section>
+
+  <footer>
+    <p>© 2025 Accelera Tech Solutions | <a href="tel:+917022386588">+91 70223 86588</a> | acceleratechsolutions.com</p>
+  </footer>
+
+  <!-- POPUP -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box" style="width:600px; background:#1a1a2e; border-radius:20px; padding:35px; border:1px solid rgba(255,255,255,0.1);">
+      <button class="popup-close" onclick="closePopup()" style="background:#333; color:white; border-radius:50%; width:35px; height:35px; display:flex; align-items:center; justify-content:center; font-size:16px;">✕</button>
+      
+      <h2 style="color:white; font-size:28px; font-weight:800; margin-bottom:8px;">Get a Free Quote</h2>
+      <p style="color:#aaa; margin-bottom:20px;">Web Development, SEO, and Digital Marketing — one team for everything.</p>
+
+      <!-- SERVICE TAGS -->
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:25px;">
+        <span onclick="selectService(this)" style="background:#2a2a3e; color:#ccc; padding:8px 16px; border-radius:20px; cursor:pointer; border:1px solid #444; font-size:13px; transition:all 0.3s;">💻 Web Development</span>
+        <span onclick="selectService(this)" style="background:#2a2a3e; color:#ccc; padding:8px 16px; border-radius:20px; cursor:pointer; border:1px solid #444; font-size:13px; transition:all 0.3s;">🔍 SEO Optimization</span>
+        <span onclick="selectService(this)" style="background:#2a2a3e; color:#ccc; padding:8px 16px; border-radius:20px; cursor:pointer; border:1px solid #444; font-size:13px; transition:all 0.3s;">📢 Digital Marketing</span>
+        <span onclick="selectService(this)" style="background:#2a2a3e; color:#ccc; padding:8px 16px; border-radius:20px; cursor:pointer; border:1px solid #444; font-size:13px; transition:all 0.3s;">⭐ All Services</span>
+      </div>
+
+      <!-- FORM GRID -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;">
+        <div>
+          <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Name *</label>
+          <div style="display:flex; align-items:center; background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
+            <span style="margin-right:8px; color:#666;">👤</span>
+            <input type="text" id="popName" placeholder="Your name" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px;" />
+          </div>
+        </div>
+        <div>
+          <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Email *</label>
+          <div style="display:flex; align-items:center; background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
+            <span style="margin-right:8px; color:#666;">✉️</span>
+            <input type="email" id="popEmail" placeholder="you@company.com" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px;" />
+          </div>
+        </div>
+        <div>
+          <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Phone</label>
+          <div style="display:flex; align-items:center; background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
+            <span style="margin-right:8px; color:#666;">📱</span>
+            <input type="tel" id="popPhone" placeholder="+91 00000 00000" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px;" />
+          </div>
+        </div>
+        <div>
+          <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Budget</label>
+          <div style="display:flex; align-items:center; background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
+            <select id="popBudget" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px;">
+              <option value="" style="background:#2a2a3e;">Select budget</option>
+              <option style="background:#2a2a3e;">Under ₹15,000</option>
+              <option style="background:#2a2a3e;">₹15,000 - ₹35,000</option>
+              <option style="background:#2a2a3e;">₹35,000 - ₹75,000</option>
+              <option style="background:#2a2a3e;">₹75,000+</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- MESSAGE -->
+      <div style="margin-bottom:20px;">
+        <label style="color:#aaa; font-size:13px; display:block; margin-bottom:6px;">Project Details</label>
+        <div style="background:#2a2a3e; border-radius:10px; padding:12px 15px; border:1px solid #444;">
+          <textarea id="popMessage" placeholder="Tell us about your business goals..." rows="3" style="background:transparent; border:none; outline:none; color:white; width:100%; font-size:14px; resize:none;"></textarea>
+        </div>
+      </div>
+
+      <!-- BOTTOM -->
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <p style="color:#666; font-size:12px;">We never share your info. Reply within 24 hrs.</p>
+        <div style="display:flex; gap:10px;">
+          <button onclick="closePopup()" style="background:#2a2a3e; color:#ccc; border:1px solid #444; padding:12px 25px; border-radius:10px; cursor:pointer; font-size:14px;">Cancel</button>
+          <button onclick="submitPopup()" style="background:linear-gradient(135deg,#667eea,#f953c6); color:white; border:none; padding:12px 25px; border-radius:10px; cursor:pointer; font-size:14px; font-weight:700;">🚀 Submit</button>
+        </div>
+      </div>
+
+      <div class="success-msg" id="popSuccess" style="margin-top:15px;">
+        ✅ Thank you! We will contact you within 24 hours!
+      </div>
+    </div>
+  </div>
+
+      <!-- RIGHT SIDE -->
+      <div style="padding:40px 30px; width:55%; position:relative;">
+        <button class="popup-close" onclick="closePopup()">✕</button>
+        <h3 style="color:#333; font-size:22px; margin-bottom:5px;">Contact Us Today</h3>
+        <p style="color:#666; font-size:14px; margin-bottom:20px;">Fill in your details and we'll be in touch!</p>
+        
+        <div class="form-group">
+          <input type="text" id="popName" placeholder="👤 Your Name" />
+        </div>
+        <div class="form-group">
+          <input type="email" id="popEmail" placeholder="📧 Your Email" />
+        </div>
+        <div class="form-group">
+          <input type="tel" id="popPhone" placeholder="📱 Your Phone / WhatsApp" />
+        </div>
+        <div class="form-group">
+          <select id="popService">
+            <option value="">🛠️ Select a service...</option>
+            <option>💻 Web Development</option>
+            <option>🔍 SEO Optimization</option>
+            <option>📢 Digital Marketing</option>
+            <option>⭐ All Services</option>
+          </select>
+        </div>
+        <button class="btn-submit" onclick="submitPopup()">Send Message 🚀</button>
+        <div class="success-msg" id="popSuccess">
+          ✅ Thank you! We will contact you within few hours!
+        </div>
+      </div>
+
+    </div>
+  </div>
+      <button class="btn-submit" onclick="submitPopup()">Send Message 🚀</button>
+      <div class="success-msg" id="popSuccess">
+        ✅ Thank you! We will contact you within 24 hours!
+      </div>
+    </div>
   </div>
 
   <script>
-    let totalSeconds = 0
-    let timerInterval = null
-    let running = false
+    // Auto popup after 5 seconds
+    setTimeout(function() {
+      openPopup()
+    }, 5000)
 
-    function updateDisplay() {
-      let mins = Math.floor(totalSeconds / 60)
-      let secs = totalSeconds % 60
-      let display = document.getElementById('display')
-      display.innerText = 
-        String(mins).padStart(2, '0') + ':' + 
-        String(secs).padStart(2, '0')
-      
-      if (totalSeconds <= 10 && totalSeconds > 0) {
-        display.classList.add('danger')
-      } else {
-        display.classList.remove('danger')
+    function openPopup() {
+      document.getElementById('popupOverlay').classList.add('show')
+    }
+
+    function closePopup() {
+      document.getElementById('popupOverlay').classList.remove('show')
+    }
+
+    // Close popup when clicking outside
+    document.getElementById('popupOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closePopup()
+    })
+
+    function submitPopup() {
+      let name = document.getElementById('popName').value
+      let phone = document.getElementById('popPhone').value
+      let service = document.getElementById('popService').value
+      if (!name || !phone || !service) {
+        alert('Please fill in all fields!')
+        return
       }
+      document.getElementById('popSuccess').style.display = 'block'
+      setTimeout(function() { closePopup() }, 2000)
     }
 
-    function startTimer() {
-      if (running) return
-      
-      if (totalSeconds === 0) {
-        let mins = parseInt(document.getElementById('minutesInput').value)
-        if (!mins || mins < 1) {
-          document.getElementById('message').innerText = '⚠️ Please enter minutes!'
-          return
+    // Particles
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 80 },
+        color: { value: '#ffffff' },
+        opacity: { value: 0.3 },
+        size: { value: 3 },
+        line_linked: { enable: true, color: '#ffffff', opacity: 0.2 },
+        move: { enable: true, speed: 2 }
+      },
+      interactivity: {
+        events: {
+          onhover: { enable: true, mode: 'repulse' }
         }
-        totalSeconds = mins * 60
       }
-
-      document.getElementById('message').innerText = '🚀 Timer running!'
-      running = true
-
-      timerInterval = setInterval(function() {
-        totalSeconds--
-        updateDisplay()
-
-        if (totalSeconds <= 0) {
-          clearInterval(timerInterval)
-          running = false
-          document.getElementById('display').innerText = '00:00'
-          document.getElementById('message').innerText = '🎉 Time is up!'
-        }
-      }, 1000)
+    })
+    function selectService(el) {
+      el.style.background = 'linear-gradient(135deg,#667eea,#f953c6)'
+      el.style.color = 'white'
+      el.style.border = '1px solid transparent'
     }
+  </script> 
 
-    function pauseTimer() {
-      clearInterval(timerInterval)
-      running = false
-      document.getElementById('message').innerText = '⏸ Paused'
-    }
-
-    function resetTimer() {
-      clearInterval(timerInterval)
-      running = false
-      totalSeconds = 0
-      document.getElementById('display').innerText = '00:00'
-      document.getElementById('display').classList.remove('danger')
-      document.getElementById('minutesInput').value = ''
-      document.getElementById('message').innerText = ''
-    }
-  </script>
 </body>
-
 </html>

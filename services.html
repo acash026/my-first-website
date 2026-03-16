@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Accelera Tech Solutions</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    
+    nav {
+      background: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 22px; font-weight: 800; color: #1a73e8; }
+    .logo span { color: #333; }
+    nav a { text-decoration: none; color: #333; margin-left: 30px; font-weight: 500; }
+    nav a:hover { color: #1a73e8; }
+    nav a.active { color: #1a73e8; }
+
+    .hero {
+      background: linear-gradient(135deg, #1a73e8, #0d47a1);
+      color: white;
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 15px; }
+    .hero p { font-size: 18px; opacity: 0.9; }
+
+    .services {
+      padding: 80px 40px;
+      background: #f8f9fa;
+    }
+    .service-block {
+      background: white;
+      border-radius: 20px;
+      padding: 50px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+    .service-block.reverse { flex-direction: row-reverse; }
+    .service-icon { font-size: 80px; min-width: 120px; text-align: center; }
+    .service-content h2 { font-size: 28px; color: #1a73e8; margin-bottom: 15px; }
+    .service-content p { color: #666; line-height: 1.8; font-size: 16px; margin-bottom: 20px; }
+    .features { list-style: none; }
+    .features li { color: #333; padding: 5px 0; font-size: 15px; }
+    .features li::before { content: "✅ "; }
+
+    .pricing {
+      padding: 80px 40px;
+      text-align: center;
+      background: white;
+    }
+    .pricing h2 { font-size: 36px; color: #333; margin-bottom: 10px; }
+    .pricing p { color: #666; margin-bottom: 50px; font-size: 18px; }
+    .price-cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .price-card {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 280px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+    }
+    .price-card.popular {
+      background: #1a73e8;
+      color: white;
+      border-color: #1a73e8;
+      transform: scale(1.05);
+    }
+    .price-card h3 { font-size: 22px; margin-bottom: 10px; }
+    .price-card .price { font-size: 36px; font-weight: 800; color: #1a73e8; margin: 15px 0; }
+    .price-card.popular .price { color: #ffd700; }
+    .price-card ul { list-style: none; margin: 20px 0; text-align: left; }
+    .price-card ul li { padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .price-card.popular ul li { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .price-card ul li::before { content: "✓ "; color: #1a73e8; font-weight: bold; }
+    .price-card.popular ul li::before { color: #ffd700; }
+    .btn {
+      background: #1a73e8;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 20px;
+    }
+    .price-card.popular .btn { background: #ffd700; color: #333; }
+
+    footer {
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+    footer a { color: #1a73e8; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Accelera <span>Tech</span></div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Our Services</h1>
+    <p>Everything your business needs to grow online</p>
+  </section>
+
+  <section class="services">
+
+    <div class="service-block">
+      <div class="service-icon">💻</div>
+      <div class="service-content">
+        <h2>JavaScript Web Development</h2>
+        <p>We build modern, fast, and beautiful websites using the latest JavaScript technologies. Your website will look great on every device and load in seconds.</p>
+        <ul class="features">
+          <li>Custom website design</li>
+          <li>Mobile responsive</li>
+          <li>Fast loading speed</li>
+          <li>Modern JavaScript frameworks</li>
+          <li>Ongoing maintenance & support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-block reverse">
+      <div class="service-icon">🔍</div>
+      <div class="service-content">
+        <h2>SEO Optimization</h2>
+        <p>Get your business on the first page of Google. We use proven SEO strategies to increase your organic traffic and bring in more customers without paid ads.</p>
+        <ul class="features">
+          <li>Keyword research & strategy</li>
+          <li>On-page SEO optimization</li>
+          <li>Google My Business setup</li>
+          <li>Monthly ranking reports</li>
+          <li>Content optimization</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div class="service-icon">📢</div>
+      <div class="service-content">
+        <h2>Paid Digital Marketing</h2>
+        <p>Run targeted ads on Google, Facebook, and Instagram that bring real leads to your business. We manage everything from strategy to execution.</p>
+        <ul class="features">
+          <li>Google Ads management</li>
+          <li>Facebook & Instagram Ads</li>
+          <li>Ad copywriting & design</li>
+          <li>Weekly performance reports</li>
+          <li>ROI focused campaigns</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="pricing">
+    <h2>Simple Pricing</h2>
+    <p>Transparent pricing with no hidden charges</p>
+    <div class="price-cards">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price">₹15K</div>
+        <ul>
+          <li>5 Page Website</li>
+          <li>Basic SEO</li>
+          <li>Mobile Responsive</li>
+          <li>1 Month Support</li>
+        </ul>
+        <a href="contact.html" class="btn">Get Started</a>
+      </div>
+      <div class="price-card popular">
+        <h3>⭐ Popular</h3>
+        <div class="price">₹35K</div>
+        <ul>
+          <li>10 Page Website</li>
+          <li>Full SEO Setup</li>
+          <li>Google Ads Setup</li>
+          <li>3 Months Support</li>
+        </ul>
+        <a href="contact.html" class="btn">Get Started</a>
+      </div>
+      <div class="price-card">
+        <h3>Premium</h3>
+        <div class="price">₹75K</div>
+        <ul>
+          <li>Unlimited Pages</li>
+          <li>Advanced SEO</li>
+          <li>Full Digital Marketing</li>
+          <li>6 Months Support</li>
+        </ul>
+        <a href="contact.html" class="btn">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Accelera Tech Solutions | <a href="tel:+917022386588">+91 70223 86588</a> | acceleratechsolutions.com</p>
+  </footer>
+
+</body>
+</html>
